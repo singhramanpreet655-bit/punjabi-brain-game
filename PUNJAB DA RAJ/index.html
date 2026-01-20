@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+    <meta charset="UTF-8">
+    <title>ਪੰਜਾਬੀ Brain Challenge</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<meta name="theme-color" content="#0f2027">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Punjabi style font -->
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================= -->
+<!-- PHASE 2A : HOME / SPLASH SCREEN -->
+<!-- ============================= -->
+
+<div id="homeScreen" class="screen active">
+    <div class="logo-area">
+        <h1>🧠 ਪੰਜਾਬੀ Brain Challenge</h1>
+        <p>ਖੇਡੋ • ਸਿੱਖੋ • ਪੰਜਾਬੀ ਨੂੰ ਮਜ਼ਬੂਤ ਕਰੋ</p>
+    </div>
+<div class="high-score">
+  🏆 ਸਭ ਤੋਂ ਵੱਧ ਸਕੋਰ: <span id="highScore">0</span>
+</div>
+
+    <div class="home-buttons">
+        <button class="main-btn" id="startGameBtn">
+            🚀 ਖੇਡ ਸ਼ੁਰੂ ਕਰੋ
+        </button>
+    </div>
+
+    <div class="footer-text">
+  ❤️ ਪੰਜਾਬੀ ਬੱਚਿਆਂ ਲਈ ਪਿਆਰ ਨਾਲ ਬਣਾਇਆ ਗਿਆ  
+  <br>
+  — ਰਮਨ ਵੱਲੋਂ
+</div>
+</div>  <!-- CLOSE homeScreen -->
+
+<!-- ============================= -->
+<!-- PHASE 2B : CATEGORY SCREEN -->
+<!-- ============================= -->
+
+<div id="categoryScreen" class="screen">
+    <h2 class="screen-title">ਕੈਟੇਗਰੀ ਚੁਣੋ</h2>
+
+    <div class="category-container">
+
+        <button class="category-btn" data-category="math">
+            <div class="icon">🧮</div>
+            <div class="text">ਗਣਿਤ</div>
+            <div class="subtext">ਨੰਬਰਾਂ ਨਾਲ ਦਿਮਾਗ ਤੇਜ਼ ਕਰੋ</div>
+        </button>
+
+        <button class="category-btn" data-category="reasoning">
+            <div class="icon">🧠</div>
+            <div class="text">ਤਰਕ</div>
+            <div class="subtext">ਲਾਜਿਕ ਅਤੇ ਸੋਚਣ ਦੀ ਤਾਕਤ</div>
+        </button>
+
+        <button class="category-btn" data-category="language">
+            <div class="icon">🔤</div>
+            <div class="text">ਭਾਸ਼ਾ</div>
+            <div class="subtext">ਪੰਜਾਬੀ ਭਾਸ਼ਾ ਮਜ਼ਬੂਤ ਕਰੋ</div>
+        </button>
+
+    </div>
+
+    <div class="category-footer">
+        <button class="back-btn" id="backToHomeBtn">
+            ⬅ ਵਾਪਸ ਮੁੱਖ ਸਕ੍ਰੀਨ
+        </button>
+    </div>
+</div>
+<!-- ============================= -->
+<!-- PHASE 2C : GAME PLAY SCREEN -->
+<!-- ============================= -->
+
+<div id="gameScreen" class="screen">
+
+    <!-- Top Game Status Bar -->
+    <div class="status-bar">
+        <div class="status-item">
+            ❤️ Lives: <span id="lives">3</span>
+        </div>
+       
+<div class="status-item">
+  ⚡ Combo: <span id="combo">x1</span>
+</div>
+
+
+        <div class="status-item">
+            ⭐ Score: <span id="score">0</span>
+        </div>
+        <div class="status-item">
+            ⏱ Time: <span id="timer">30</span>s
+        </div>
+        <div class="status-item">
+            🔥 Streak: <span id="streak">0</span>
+        </div>
+<button id="muteBtn">🔊</button>
+    </div>
+<div id="scorePopup" class="score-popup"></div>
+
+
+    <!-- Level & Category Info -->
+    <div class="level-info">
+        <div>
+            Level: <span id="level">1</span>
+        </div>
+        <div id="categoryName">
+            ਗਣਿਤ
+        </div>
+    </div>
+
+    <!-- Question Box -->
+    <div class="question-container">
+        <div class="question-box">
+            <p id="questionText">
+                ਇੱਥੇ ਸਵਾਲ ਦਿਖਾਈ ਦੇਵੇਗਾ...
+            </p>
+        </div>
+    </div>
+
+    <!-- Answer Options -->
+    <div class="options-container">
+
+        <button class="option-btn" data-index="0">
+            Option 1
+        </button>
+
+        <button class="option-btn" data-index="1">
+            Option 2
+        </button>
+
+        <button class="option-btn" data-index="2">
+            Option 3
+        </button>
+
+        <button class="option-btn" data-index="3">
+            Option 4
+        </button>
+
+    </div>
+
+    <!-- Pause / Exit Controls -->
+    <div class="game-controls">
+        <button class="control-btn" id="pauseBtn">⏸ Pause</button>
+        <button class="control-btn" id="exitGameBtn">❌ Exit</button>
+    </div>
+
+</div>
+<!-- ============================= -->
+<!-- PHASE 2D : RESULT / GAME OVER SCREEN -->
+<!-- ============================= -->
+
+<div id="resultScreen" class="screen">
+
+    <div class="result-box">
+        <h2 id="resultTitle">Game Over</h2>
+
+        <div class="result-stats">
+            <p>⭐ ਤੁਹਾਡਾ ਸਕੋਰ: <span id="finalScore">0</span></p>
+            <p>🔥 ਸਭ ਤੋਂ ਵਧੀਆ ਸਟ੍ਰੀਕ: <span id="finalStreak">0</span></p>
+            <p>🎯 ਲੈਵਲ ਪਹੁੰਚਿਆ: <span id="finalLevel">1</span></p>
+        </div>
+
+        <div class="result-buttons">
+            <button class="main-btn" id="playAgainBtn">
+                🔁 ਦੁਬਾਰਾ ਖੇਡੋ
+            </button>
+
+            <button class="secondary-btn" id="backToCategoryBtn">
+                📂 ਕੈਟੇਗਰੀ ਚੁਣੋ
+            </button>
+
+            <button class="back-btn" id="backToHomeFromResultBtn">
+                🏠 ਮੁੱਖ ਸਕ੍ਰੀਨ
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- ============================= -->
+<!-- PHASE 2D : AUDIO SYSTEM -->
+<!-- ============================= -->
+
+<audio id="correctSound" src="sound/correct.mp3" preload="auto"></audio>
+<audio id="wrongSound" src="sound/wrong.mp3" preload="auto"></audio>
+<audio id="clickSound" src="sound/click.mp3" preload="auto"></audio>
+<audio id="gameOverSound" src="sound/gameover.mp3" preload="auto"></audio>
+<audio id="levelUpSound" src="sound/levelup.mp3" preload="auto"></audio>
+
+<!-- ============================= -->
+<!-- PHASE 2D : JAVASCRIPT FILES -->
+<!-- ============================= -->
+
+<script src="data.js"></script>
+<script src="game.js"></script>
+
+
+
+
+</body>
+</html>
